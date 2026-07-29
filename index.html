@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Las flores más hermosas</title>
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #05050a;
+            font-family: 'Century Gothic', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            color: #ffffff;
+        }
+
+    
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            background: linear-sizing, #0a0a16;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+    
+        .superior {
+            background: linear-gradient(135deg, #4d122e, #1d0f19, #94016f);
+            text-align: center;
+            padding: 50px 20px;
+            border-bottom: 2px solid #693e52;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0);
+        }
+
+        .superior h1 {
+            font-size: 62px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 8px;
+        }
+
+        .superior p {
+            font-size: 24px;
+            font-weight: 300;
+            letter-spacing: 1px;
+            color: #e2cbda;
+        }
+
+    
+        .main-content {
+            display: flex;
+            flex: 1;
+            background: radial-gradient(circle at center, #0c0d21 0%, #05050b 100%);
+        }
+
+
+        .sidebar {
+            width: 220px;
+            background: linear-gradient(180deg, #0f1123, #080914);
+            min-height: 500px;
+            border-right: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .opciones {
+            list-style: none;
+        }
+
+        .opciones li {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        .opciones li a {
+            color: #dbd1d8;
+            text-decoration: none;
+            padding: 18px 20px;
+            display: block;
+            font-size: 14px;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+
+        .opciones li a:hover {
+            background: linear-gradient(90deg, #1e1e38, #0f1123);
+            color: #e2399c;
+            padding-left: 25px;
+        }
+
+
+        .cuerpo {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            padding: 40px;
+            flex-wrap: wrap;
+        }
+
+
+        .caja {
+            background: rgba(255, 255, 255, 0.03);
+            width: 310px;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(65, 31, 50, 0.08);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding-bottom: 25px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .caja:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(254, 0, 157, 0.15);
+            border-color: rgba(254, 0, 157, 0.3);
+        }
+
+        .img-container {
+            width: 100%;
+            height: 190px;
+            overflow: hidden;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .caja:hover .img-container img {
+            transform: scale(1.05);
+        }
+
+
+        .subtitulo-card {
+            color: #fe00a9;
+            font-size: 19px;
+            margin: 22px 15px 12px 15px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+    
+        .contenido-card {
+            padding: 0 22px;
+            font-size: 13px;
+            color: #e1cbdc;
+            line-height: 1.6;
+            margin-bottom: 22px;
+            flex-grow: 1;
+        }
+
+
+        .botón {
+            padding: 11px 26px;
+            color: #05050a;
+   
+            background: linear-gradient(135deg, #fe00c7 0%, #fe4fb5 100%); 
+            border: none;
+            border-radius: 20px;
+            font-size: 12px;
+            cursor: pointer;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 15px rgba(254, 0, 169, 0.3);
+        }
+
+        .botón:hover {
+            background: linear-gradient(135deg, #fe4fd2 0%, #fe00be 100%);
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(254, 0, 148, 0.5);
+        }
+
+
+        .pie {
+            background: #05060f;
+            color: #8b6486;
+            text-align: center;
+            padding: 18px 20px;
+            font-size: 11px;
+            letter-spacing: 1px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <header class="superior">
+            <h1>Las flores más hermosas</h1>
+            <p>Descubre algunas de las flores más vendidas en el mercado.</p>
+        </header>
+
+        <div class="main-content">
+            
+
+            <nav class="sidebar">
+                <ul class="opciones">
+                    <li><a href="#" style="background-color:#94015c">Inicio</a></li>
+                    <li><a href="#">Ramos</a></li>
+                    <li><a href="#">Arreglos</a></li>
+                    <li><a href="#">Detalles</a></li>
+                    <li><a href="#">Más...</a></li>
+                </ul>
+            </nav>
+
+            <section class="cuerpo">
+                
+                <div class="caja">
+                    <div class="img-container">
+                        <img src="rosas.jpg" alt="Nebulosas">
+                    </div>
+                    <h3 class="subtitulo-card">Rosas</h3>
+                    <p class="contenido-card">La rosa simboliza el amor, la pasión y el respeto. Dependiendo de su color, también puede representar amistad, gratitud o admiración, convirtiéndose en una de las flores más significativas y regaladas del mundo.</p>
+                    <button class="botón">Explorar</button>
+                </div>
+
+                <div class="caja">
+                    <div class="img-container">
+                        <img src="tulipanes.jpg" alt="Agujeros Negros">
+                    </div>
+                    <h3 class="subtitulo-card">Tulipanes</h3>
+                    <p class="contenido-card">El tulipán representa el amor perfecto, la alegría y la renovación. Sus colores vivos evocan felicidad y esperanza, por lo que es una flor asociada con la llegada de la primavera y los nuevos comienzos.<br> a su alcance.</p>
+                    <button class="botón">Explorar</button>
+                </div>
+
+                <div class="caja">
+                    <div class="img-container">
+                        <img src="lirios.jpg" alt="Exoplanetas">
+                    </div>
+                    <h3 class="subtitulo-card">Lirios</h3>
+                    <p class="contenido-card">El lirio simboliza la pureza, la elegancia y la prosperidad. Es una flor que transmite tranquilidad y nobleza, siendo común en celebraciones importantes y arreglos florales sofisticados.</p>
+                    <button class="botón">Explorar</button>
+                </div>
+
+            </section>
+        </div>
+        <footer class="pie">
+            Programación Web (6°B) | Estudiante: Canche Tamayo Ana Paola | Universidad República de México
+        </footer>
+
+    </div>
+
+</body>
+</html>
